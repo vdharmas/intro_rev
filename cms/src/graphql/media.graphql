@@ -1,0 +1,37 @@
+mutation CreateMediaUpload($input: CreateMediaUploadInput!) {
+  createMediaUpload(input: $input) {
+    mediaAssetId
+    uploadUrl
+    publicUrl
+    headers {
+      name
+      value
+    }
+    expiresAt
+  }
+}
+
+mutation CompleteMediaUpload($input: CompleteMediaUploadInput!) {
+  completeMediaUpload(input: $input) {
+    ...MediaFields
+  }
+}
+
+mutation UpdateMediaAsset($input: UpdateMediaAssetInput!) {
+  updateMediaAsset(input: $input) {
+    ...MediaFields
+  }
+}
+
+mutation DeleteMediaAsset($id: ID!) {
+  deleteMediaAsset(id: $id)
+}
+
+mutation CreatePreviewGrant($input: CreatePreviewGrantInput!) {
+  createPreviewGrant(input: $input) {
+    token
+    expiresAt
+    scope
+    contentId
+  }
+}

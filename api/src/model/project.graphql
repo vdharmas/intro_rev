@@ -1,0 +1,101 @@
+type ProjectGalleryImage {
+  id: ID!
+  media: ImageAsset!
+  altText: String
+  sortOrder: Int!
+}
+
+type Project {
+  id: ID!
+  slug: String!
+  title: String!
+  year: Int!
+  category: String!
+  summary: String!
+  role: String!
+  services: [String!]!
+  technologies: [String!]!
+  coverImage: ImageAsset!
+  gallery: [ProjectGalleryImage!]!
+  challenge: String!
+  approach: String!
+  outcome: String!
+  liveUrl: String
+  sourceUrl: String
+  seoTitle: String
+  seoDescription: String
+  isFeatured: Boolean!
+  status: PublishStatus!
+  publishedAt: DateTime
+  sortOrder: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type ProjectPage {
+  project: Project!
+  nextProject: Project
+}
+
+type ProjectRoute {
+  slug: String!
+  updatedAt: DateTime!
+}
+
+input GalleryImageInput {
+  mediaAssetId: ID!
+  altText: String
+}
+
+input CreateProjectInput {
+  slug: String!
+  title: String!
+  year: Int!
+  category: String!
+  summary: String!
+  role: String!
+  services: [String!]!
+  technologies: [String!]!
+  coverImageId: ID!
+  gallery: [GalleryImageInput!]!
+  challenge: String!
+  approach: String!
+  outcome: String!
+  liveUrl: String
+  sourceUrl: String
+  seoTitle: String
+  seoDescription: String
+  isFeatured: Boolean!
+}
+
+input UpdateProjectInput {
+  id: ID!
+  expectedUpdatedAt: DateTime!
+  slug: String!
+  title: String!
+  year: Int!
+  category: String!
+  summary: String!
+  role: String!
+  services: [String!]!
+  technologies: [String!]!
+  coverImageId: ID!
+  gallery: [GalleryImageInput!]!
+  challenge: String!
+  approach: String!
+  outcome: String!
+  liveUrl: String
+  sourceUrl: String
+  seoTitle: String
+  seoDescription: String
+  isFeatured: Boolean!
+}
+
+type Mutation {
+  createProject(input: CreateProjectInput!): Project!
+  updateProject(input: UpdateProjectInput!): Project!
+  deleteProject(id: ID!): Boolean!
+  publishProject(id: ID!): Project!
+  unpublishProject(id: ID!): Project!
+  reorderProjects(projectIds: [ID!]!): [Project!]!
+}

@@ -1,0 +1,21 @@
+query Me {
+  me {
+    id
+    email
+  }
+}
+
+mutation LoginAdmin($input: LoginAdminInput!) {
+  loginAdmin(input: $input) {
+    token
+    expiresAt
+    user {
+      id
+      email
+    }
+  }
+}
+
+mutation LogoutAdmin {
+  logoutAdmin
+}

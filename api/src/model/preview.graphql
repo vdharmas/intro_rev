@@ -1,0 +1,15 @@
+type PreviewGrant {
+  token: String!
+  expiresAt: DateTime!
+  scope: PreviewScope!
+  contentId: String
+}
+
+input CreatePreviewGrantInput {
+  scope: PreviewScope!
+  contentId: String
+}
+
+type Mutation {
+  createPreviewGrant(input: CreatePreviewGrantInput!): PreviewGrant!
+}

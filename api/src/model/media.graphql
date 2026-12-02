@@ -1,0 +1,68 @@
+type MediaAsset {
+  id: ID!
+  storageKey: String!
+  publicUrl: String!
+  originalFileName: String!
+  mimeType: String!
+  sizeBytes: Int!
+  width: Int!
+  height: Int!
+  altText: String!
+  creator: String
+  sourceUrl: String
+  license: String
+  status: MediaStatus!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type MediaAssetPage {
+  items: [MediaAsset!]!
+  totalCount: Int!
+}
+
+type MediaUploadTicket {
+  mediaAssetId: ID!
+  uploadUrl: String!
+  publicUrl: String!
+  headers: [UploadHeader!]!
+  expiresAt: DateTime!
+}
+
+type UploadHeader {
+  name: String!
+  value: String!
+}
+
+input CreateMediaUploadInput {
+  fileName: String!
+  mimeType: String!
+  sizeBytes: Int!
+}
+
+input CompleteMediaUploadInput {
+  id: ID!
+  altText: String!
+  creator: String
+  sourceUrl: String
+  license: String
+}
+
+input UpdateMediaAssetInput {
+  id: ID!
+  altText: String!
+  creator: String
+  sourceUrl: String
+  license: String
+}
+
+type Query {
+  adminMediaAssets(search: String, first: Int = 50, offset: Int = 0): MediaAssetPage!
+}
+
+type Mutation {
+  createMediaUpload(input: CreateMediaUploadInput!): MediaUploadTicket!
+  completeMediaUpload(input: CompleteMediaUploadInput!): MediaAsset!
+  updateMediaAsset(input: UpdateMediaAssetInput!): MediaAsset!
+  deleteMediaAsset(id: ID!): Boolean!
+}

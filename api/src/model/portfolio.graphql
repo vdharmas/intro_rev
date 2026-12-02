@@ -1,0 +1,28 @@
+type Portfolio {
+  site: SiteSettings!
+  profile: Profile!
+  sections: [SectionContent!]!
+  navigation: [NavigationItem!]!
+  sectionNavigation: [SectionNavigationItem!]!
+  projects: [Project!]!
+  experiments: [CreativeExperiment!]!
+  technologyGroups: [TechnologyGroup!]!
+  hobbies: [Hobby!]!
+}
+
+type SiteShell {
+  site: SiteSettings!
+  profile: Profile!
+  navigation: [NavigationItem!]!
+  sectionNavigation: [SectionNavigationItem!]!
+}
+
+type Query {
+  portfolio: Portfolio!
+  siteShell: SiteShell!
+  projectPage(slug: String!): ProjectPage
+  projectRoutes: [ProjectRoute!]!
+  adminPortfolio: Portfolio!
+  previewPortfolio(token: String!): Portfolio!
+  previewProject(token: String!, slug: String!): ProjectPage
+}

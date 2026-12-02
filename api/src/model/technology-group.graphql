@@ -1,0 +1,37 @@
+type TechnologyGroup {
+  id: ID!
+  slug: String!
+  title: String!
+  description: String!
+  technologies: [String!]!
+  status: PublishStatus!
+  publishedAt: DateTime
+  sortOrder: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+input CreateTechnologyGroupInput {
+  slug: String!
+  title: String!
+  description: String!
+  technologies: [String!]!
+}
+
+input UpdateTechnologyGroupInput {
+  id: ID!
+  expectedUpdatedAt: DateTime!
+  slug: String!
+  title: String!
+  description: String!
+  technologies: [String!]!
+}
+
+type Mutation {
+  createTechnologyGroup(input: CreateTechnologyGroupInput!): TechnologyGroup!
+  updateTechnologyGroup(input: UpdateTechnologyGroupInput!): TechnologyGroup!
+  deleteTechnologyGroup(id: ID!): Boolean!
+  publishTechnologyGroup(id: ID!): TechnologyGroup!
+  unpublishTechnologyGroup(id: ID!): TechnologyGroup!
+  reorderTechnologyGroups(groupIds: [ID!]!): [TechnologyGroup!]!
+}

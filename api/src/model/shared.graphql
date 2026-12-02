@@ -1,0 +1,52 @@
+scalar DateTime
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum SectionKey {
+  TOP
+  ABOUT
+  WORK
+  EXPERTISE
+  LAB
+  LIFE
+  CONTACT
+}
+
+enum MediaStatus {
+  PENDING
+  READY
+  FAILED
+  DELETING
+}
+
+enum PreviewScope {
+  PORTFOLIO
+  PROJECT
+}
+
+type ImageAsset {
+  id: ID!
+  url: String!
+  alt: String!
+  width: Int!
+  height: Int!
+}
+
+type NavigationItem {
+  label: String!
+  href: String!
+  sectionKey: SectionKey!
+  chapter: String!
+  description: String!
+}
+
+type SectionNavigationItem {
+  label: String!
+  href: String!
+  sectionKey: SectionKey!
+  chapter: String!
+  description: String!
+}

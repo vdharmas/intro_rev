@@ -1,0 +1,52 @@
+type CreativeExperiment {
+  id: ID!
+  slug: String!
+  title: String!
+  category: String!
+  year: Int!
+  summary: String!
+  technologies: [String!]!
+  image: ImageAsset!
+  demoUrl: String
+  sourceUrl: String
+  status: PublishStatus!
+  publishedAt: DateTime
+  sortOrder: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+input CreateExperimentInput {
+  slug: String!
+  title: String!
+  category: String!
+  year: Int!
+  summary: String!
+  technologies: [String!]!
+  imageId: ID!
+  demoUrl: String
+  sourceUrl: String
+}
+
+input UpdateExperimentInput {
+  id: ID!
+  expectedUpdatedAt: DateTime!
+  slug: String!
+  title: String!
+  category: String!
+  year: Int!
+  summary: String!
+  technologies: [String!]!
+  imageId: ID!
+  demoUrl: String
+  sourceUrl: String
+}
+
+type Mutation {
+  createExperiment(input: CreateExperimentInput!): CreativeExperiment!
+  updateExperiment(input: UpdateExperimentInput!): CreativeExperiment!
+  deleteExperiment(id: ID!): Boolean!
+  publishExperiment(id: ID!): CreativeExperiment!
+  unpublishExperiment(id: ID!): CreativeExperiment!
+  reorderExperiments(experimentIds: [ID!]!): [CreativeExperiment!]!
+}

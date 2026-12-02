@@ -1,0 +1,27 @@
+mutation ReorderProjects($projectIds: [ID!]!) {
+  reorderProjects(projectIds: $projectIds) {
+    id
+    sortOrder
+  }
+}
+
+mutation ReorderExperiments($experimentIds: [ID!]!) {
+  reorderExperiments(experimentIds: $experimentIds) {
+    id
+    sortOrder
+  }
+}
+
+mutation ReorderTechnologyGroups($groupIds: [ID!]!) {
+  reorderTechnologyGroups(groupIds: $groupIds) {
+    id
+    sortOrder
+  }
+}
+
+mutation ReorderHobbies($hobbyIds: [ID!]!) {
+  reorderHobbies(hobbyIds: $hobbyIds) {
+    id
+    sortOrder
+  }
+}

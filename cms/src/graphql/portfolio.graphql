@@ -1,0 +1,219 @@
+fragment ImageFields on ImageAsset {
+  id
+  url
+  alt
+  width
+  height
+}
+
+fragment SiteFields on SiteSettings {
+  defaultTitle
+  titleTemplate
+  description
+  siteName
+  openGraphTitle
+  openGraphDescription
+  twitterTitle
+  twitterDescription
+  updatedAt
+}
+
+fragment ProfileFields on Profile {
+  displayName
+  wordmark
+  title
+  location
+  availability
+  email
+  practiceYear
+  heroFirstLine
+  heroSecondLine
+  heroAccentLine
+  heroIntroduction
+  biography
+  disciplines
+  heroImage {
+    ...ImageFields
+  }
+  socialLinks {
+    id
+    label
+    href
+    sortOrder
+  }
+  updatedAt
+}
+
+fragment SectionFields on SectionContent {
+  key
+  chapter
+  navigationLabel
+  navigationDescription
+  sectionNavigationLabel
+  sectionNavigationDescription
+  showInPrimaryNav
+  primaryNavPosition
+  eyebrow
+  title
+  accentTitle
+  description
+  supportingTitle
+  supportingText
+  secondaryTitle
+  secondaryText
+  primaryActionLabel
+  primaryActionHref
+  secondaryActionLabel
+  secondaryActionHref
+  artworkLabel
+  artworkText
+  footerText
+  updatedAt
+}
+
+fragment ProjectFields on Project {
+  id
+  slug
+  title
+  year
+  category
+  summary
+  role
+  services
+  technologies
+  coverImage {
+    ...ImageFields
+  }
+  gallery {
+    id
+    altText
+    sortOrder
+    media {
+      ...ImageFields
+    }
+  }
+  challenge
+  approach
+  outcome
+  liveUrl
+  sourceUrl
+  seoTitle
+  seoDescription
+  isFeatured
+  status
+  publishedAt
+  sortOrder
+  updatedAt
+}
+
+fragment ExperimentFields on CreativeExperiment {
+  id
+  slug
+  title
+  category
+  year
+  summary
+  technologies
+  image {
+    ...ImageFields
+  }
+  demoUrl
+  sourceUrl
+  status
+  publishedAt
+  sortOrder
+  updatedAt
+}
+
+fragment TechnologyGroupFields on TechnologyGroup {
+  id
+  slug
+  title
+  description
+  technologies
+  status
+  publishedAt
+  sortOrder
+  updatedAt
+}
+
+fragment HobbyFields on Hobby {
+  id
+  slug
+  title
+  description
+  image {
+    ...ImageFields
+  }
+  status
+  publishedAt
+  sortOrder
+  updatedAt
+}
+
+fragment MediaFields on MediaAsset {
+  id
+  storageKey
+  publicUrl
+  originalFileName
+  mimeType
+  sizeBytes
+  width
+  height
+  altText
+  creator
+  sourceUrl
+  license
+  status
+  createdAt
+  updatedAt
+}
+
+query AdminPortfolio {
+  adminPortfolio {
+    site {
+      ...SiteFields
+    }
+    profile {
+      ...ProfileFields
+    }
+    sections {
+      ...SectionFields
+    }
+    navigation {
+      label
+      href
+      sectionKey
+      chapter
+      description
+    }
+    sectionNavigation {
+      label
+      href
+      sectionKey
+      chapter
+      description
+    }
+    projects {
+      ...ProjectFields
+    }
+    experiments {
+      ...ExperimentFields
+    }
+    technologyGroups {
+      ...TechnologyGroupFields
+    }
+    hobbies {
+      ...HobbyFields
+    }
+  }
+}
+
+query AdminMediaAssets($search: String, $first: Int, $offset: Int) {
+  adminMediaAssets(search: $search, first: $first, offset: $offset) {
+    items {
+      ...MediaFields
+    }
+    totalCount
+  }
+}

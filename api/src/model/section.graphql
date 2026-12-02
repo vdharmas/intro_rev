@@ -1,0 +1,55 @@
+type SectionContent {
+  key: SectionKey!
+  chapter: String!
+  navigationLabel: String!
+  navigationDescription: String!
+  sectionNavigationLabel: String!
+  sectionNavigationDescription: String!
+  showInPrimaryNav: Boolean!
+  primaryNavPosition: Int
+  eyebrow: String!
+  title: String!
+  accentTitle: String!
+  description: String!
+  supportingTitle: String!
+  supportingText: String!
+  secondaryTitle: String!
+  secondaryText: String!
+  primaryActionLabel: String!
+  primaryActionHref: String!
+  secondaryActionLabel: String!
+  secondaryActionHref: String!
+  artworkLabel: String!
+  artworkText: String!
+  footerText: String!
+  updatedAt: DateTime!
+}
+
+input UpdateSectionInput {
+  chapter: String!
+  navigationLabel: String!
+  navigationDescription: String!
+  sectionNavigationLabel: String!
+  sectionNavigationDescription: String!
+  showInPrimaryNav: Boolean!
+  primaryNavPosition: Int
+  eyebrow: String!
+  title: String!
+  accentTitle: String!
+  description: String!
+  supportingTitle: String!
+  supportingText: String!
+  secondaryTitle: String!
+  secondaryText: String!
+  primaryActionLabel: String!
+  primaryActionHref: String!
+  secondaryActionLabel: String!
+  secondaryActionHref: String!
+  artworkLabel: String!
+  artworkText: String!
+  footerText: String!
+}
+
+type Mutation {
+  updateSection(key: SectionKey!, input: UpdateSectionInput!): SectionContent!
+}

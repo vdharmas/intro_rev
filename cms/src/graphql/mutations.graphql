@@ -1,0 +1,129 @@
+mutation UpdateProfile($input: UpdateProfileInput!) {
+  updateProfile(input: $input) {
+    ...ProfileFields
+  }
+}
+
+mutation UpdateSiteSettings($input: UpdateSiteSettingsInput!) {
+  updateSiteSettings(input: $input) {
+    ...SiteFields
+  }
+}
+
+mutation UpdateSection($key: SectionKey!, $input: UpdateSectionInput!) {
+  updateSection(key: $key, input: $input) {
+    ...SectionFields
+  }
+}
+
+mutation CreateProject($input: CreateProjectInput!) {
+  createProject(input: $input) {
+    ...ProjectFields
+  }
+}
+
+mutation UpdateProject($input: UpdateProjectInput!) {
+  updateProject(input: $input) {
+    ...ProjectFields
+  }
+}
+
+mutation PublishProject($id: ID!) {
+  publishProject(id: $id) {
+    ...ProjectFields
+  }
+}
+
+mutation UnpublishProject($id: ID!) {
+  unpublishProject(id: $id) {
+    ...ProjectFields
+  }
+}
+
+mutation DeleteProject($id: ID!) {
+  deleteProject(id: $id)
+}
+
+mutation CreateExperiment($input: CreateExperimentInput!) {
+  createExperiment(input: $input) {
+    ...ExperimentFields
+  }
+}
+
+mutation UpdateExperiment($input: UpdateExperimentInput!) {
+  updateExperiment(input: $input) {
+    ...ExperimentFields
+  }
+}
+
+mutation PublishExperiment($id: ID!) {
+  publishExperiment(id: $id) {
+    ...ExperimentFields
+  }
+}
+
+mutation UnpublishExperiment($id: ID!) {
+  unpublishExperiment(id: $id) {
+    ...ExperimentFields
+  }
+}
+
+mutation DeleteExperiment($id: ID!) {
+  deleteExperiment(id: $id)
+}
+
+mutation CreateTechnologyGroup($input: CreateTechnologyGroupInput!) {
+  createTechnologyGroup(input: $input) {
+    ...TechnologyGroupFields
+  }
+}
+
+mutation UpdateTechnologyGroup($input: UpdateTechnologyGroupInput!) {
+  updateTechnologyGroup(input: $input) {
+    ...TechnologyGroupFields
+  }
+}
+
+mutation PublishTechnologyGroup($id: ID!) {
+  publishTechnologyGroup(id: $id) {
+    ...TechnologyGroupFields
+  }
+}
+
+mutation UnpublishTechnologyGroup($id: ID!) {
+  unpublishTechnologyGroup(id: $id) {
+    ...TechnologyGroupFields
+  }
+}
+
+mutation DeleteTechnologyGroup($id: ID!) {
+  deleteTechnologyGroup(id: $id)
+}
+
+mutation CreateHobby($input: CreateHobbyInput!) {
+  createHobby(input: $input) {
+    ...HobbyFields
+  }
+}
+
+mutation UpdateHobby($input: UpdateHobbyInput!) {
+  updateHobby(input: $input) {
+    ...HobbyFields
+  }
+}
+
+mutation PublishHobby($id: ID!) {
+  publishHobby(id: $id) {
+    ...HobbyFields
+  }
+}
+
+mutation UnpublishHobby($id: ID!) {
+  unpublishHobby(id: $id) {
+    ...HobbyFields
+  }
+}
+
+mutation DeleteHobby($id: ID!) {
+  deleteHobby(id: $id)
+}

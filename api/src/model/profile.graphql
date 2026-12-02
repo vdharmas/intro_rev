@@ -1,0 +1,52 @@
+type SocialLink {
+  id: ID!
+  label: String!
+  href: String!
+  sortOrder: Int!
+}
+
+type Profile {
+  displayName: String!
+  wordmark: String!
+  title: String!
+  location: String!
+  availability: String!
+  email: String!
+  practiceYear: Int!
+  heroFirstLine: String!
+  heroSecondLine: String!
+  heroAccentLine: String!
+  heroIntroduction: String!
+  biography: String!
+  disciplines: [String!]!
+  heroImage: ImageAsset!
+  socialLinks: [SocialLink!]!
+  updatedAt: DateTime!
+}
+
+input SocialLinkInput {
+  label: String!
+  href: String!
+}
+
+input UpdateProfileInput {
+  displayName: String!
+  wordmark: String!
+  title: String!
+  location: String!
+  availability: String!
+  email: String!
+  practiceYear: Int!
+  heroFirstLine: String!
+  heroSecondLine: String!
+  heroAccentLine: String!
+  heroIntroduction: String!
+  biography: String!
+  disciplines: [String!]!
+  heroImageId: ID!
+  socialLinks: [SocialLinkInput!]!
+}
+
+type Mutation {
+  updateProfile(input: UpdateProfileInput!): Profile!
+}

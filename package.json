@@ -1,0 +1,40 @@
+{
+  "name": "vince-portfolio-platform",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "app",
+    "api",
+    "cms",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently --names api,cms,app --prefix-colors blue,magenta,green \"npm run dev -w @portfolio/api\" \"npm run dev -w @portfolio/cms\" \"npm run dev -w @portfolio/app\"",
+    "dev:api": "npm run dev -w @portfolio/api",
+    "dev:cms": "npm run dev -w @portfolio/cms",
+    "dev:app": "npm run dev -w @portfolio/app",
+    "build": "npm run build -w @portfolio/api && npm run build -w @portfolio/cms && npm run build -w @portfolio/app",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "npm run test:e2e -w @portfolio/app",
+    "codegen": "npm run codegen -w @portfolio/api && npm run codegen -w @portfolio/cms && npm run codegen -w @portfolio/app",
+    "db:generate": "npm run db:generate -w @portfolio/api",
+    "db:migrate": "npm run db:migrate -w @portfolio/api",
+    "db:deploy": "npm run db:deploy -w @portfolio/api",
+    "db:seed": "npm run db:seed -w @portfolio/api",
+    "storage:setup": "npm run storage:setup -w @portfolio/api",
+    "admin:create": "npm run admin:create -w @portfolio/api",
+    "format:check": "npm run lint"
+  },
+  "devDependencies": {
+    "@graphql-codegen/cli": "^5.0.3",
+    "@graphql-codegen/typescript": "^4.1.1",
+    "@graphql-codegen/typescript-graphql-request": "^6.2.0",
+    "@graphql-codegen/typescript-operations": "^4.3.1",
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=20.20.0"
+  }
+}

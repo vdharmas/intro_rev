@@ -1,0 +1,268 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum SectionKey {
+  TOP
+  ABOUT
+  WORK
+  EXPERTISE
+  LAB
+  LIFE
+  CONTACT
+}
+
+enum MediaStatus {
+  PENDING
+  READY
+  FAILED
+  DELETING
+}
+
+enum PreviewScope {
+  PORTFOLIO
+  PROJECT
+}
+
+model AdminUser {
+  id           String          @id @default(cuid())
+  email        String          @unique
+  passwordHash String
+  lastLoginAt  DateTime?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  sessions     AdminSession[]
+  previews     PreviewGrant[]
+}
+
+model AdminSession {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique
+  userId     String
+  expiresAt  DateTime
+  lastSeenAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+  user       AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Profile {
+  id              String       @id @default("default")
+  displayName     String
+  wordmark        String
+  title           String
+  location        String
+  availability    String
+  email           String
+  practiceYear    Int          @default(2026)
+  heroFirstLine   String
+  heroSecondLine  String
+  heroAccentLine  String
+  heroIntroduction String
+  biography       String
+  disciplines     String[]
+  heroImageId     String         @unique
+  heroImage       MediaAsset     @relation("ProfileHeroImage", fields: [heroImageId], references: [id], onDelete: Restrict)
+  socialLinks     SocialLink[]
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+}
+
+model SocialLink {
+  id        String  @id @default(cuid())
+  profileId String
+  label     String
+  href      String
+  sortOrder Int     @default(0)
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId, sortOrder])
+}
+
+model SiteSettings {
+  id                    String   @id @default("default")
+  defaultTitle          String
+  titleTemplate         String
+  description           String
+  siteName              String
+  openGraphTitle        String
+  openGraphDescription  String
+  twitterTitle          String
+  twitterDescription    String
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+model SectionContent {
+  key                   SectionKey @id
+  chapter                       String
+  navigationLabel               String
+  navigationDescription         String
+  sectionNavigationLabel        String     @default("")
+  sectionNavigationDescription  String     @default("")
+  showInPrimaryNav              Boolean    @default(false)
+  primaryNavPosition    Int?
+  eyebrow               String     @default("")
+  title                 String     @default("")
+  accentTitle           String     @default("")
+  description           String     @default("")
+  supportingTitle       String     @default("")
+  supportingText        String     @default("")
+  secondaryTitle        String     @default("")
+  secondaryText         String     @default("")
+  primaryActionLabel    String     @default("")
+  primaryActionHref     String     @default("")
+  secondaryActionLabel  String     @default("")
+  secondaryActionHref   String     @default("")
+  artworkLabel          String     @default("")
+  artworkText           String     @default("")
+  footerText            String     @default("")
+  updatedAt             DateTime   @updatedAt
+}
+
+model MediaAsset {
+  id             String               @id @default(cuid())
+  storageKey     String               @unique
+  publicUrl      String
+  originalFileName String
+  mimeType       String
+  sizeBytes      Int
+  width          Int
+  height         Int
+  altText        String
+  creator        String?
+  sourceUrl      String?
+  license        String?
+  status         MediaStatus          @default(PENDING)
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  profileHero    Profile?             @relation("ProfileHeroImage")
+  projectCovers  Project[]            @relation("ProjectCoverImage")
+  projectGallery ProjectGalleryImage[]
+  experiments    CreativeExperiment[]
+  hobbies        Hobby[]
+
+  @@index([status, createdAt])
+}
+
+model Project {
+  id              String               @id @default(cuid())
+  slug            String               @unique
+  title           String
+  year            Int
+  category        String
+  summary         String
+  role            String
+  services        String[]
+  technologies    String[]
+  challenge       String
+  approach        String
+  outcome         String
+  liveUrl         String?
+  sourceUrl       String?
+  seoTitle        String?
+  seoDescription  String?
+  isFeatured      Boolean              @default(false)
+  status          PublishStatus        @default(DRAFT)
+  publishedAt     DateTime?
+  sortOrder       Int                  @default(0)
+  coverImageId    String
+  coverImage      MediaAsset           @relation("ProjectCoverImage", fields: [coverImageId], references: [id], onDelete: Restrict)
+  gallery         ProjectGalleryImage[]
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  @@index([status, sortOrder])
+  @@index([updatedAt])
+}
+
+model ProjectGalleryImage {
+  id           String     @id @default(cuid())
+  projectId    String
+  mediaAssetId String
+  altText      String?
+  sortOrder    Int        @default(0)
+  project      Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  mediaAsset   MediaAsset @relation(fields: [mediaAssetId], references: [id], onDelete: Restrict)
+
+  @@unique([projectId, mediaAssetId])
+  @@index([projectId, sortOrder])
+}
+
+model CreativeExperiment {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  title        String
+  category     String
+  year         Int
+  summary      String
+  technologies String[]
+  demoUrl      String?
+  sourceUrl    String?
+  status       PublishStatus @default(DRAFT)
+  publishedAt  DateTime?
+  sortOrder    Int           @default(0)
+  imageId      String
+  image        MediaAsset    @relation(fields: [imageId], references: [id], onDelete: Restrict)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([status, sortOrder])
+}
+
+model TechnologyGroup {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  title        String
+  description  String
+  technologies String[]
+  status       PublishStatus @default(DRAFT)
+  publishedAt  DateTime?
+  sortOrder    Int           @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([status, sortOrder])
+}
+
+model Hobby {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  title       String
+  description String
+  status      PublishStatus @default(DRAFT)
+  publishedAt DateTime?
+  sortOrder   Int           @default(0)
+  imageId     String
+  image       MediaAsset    @relation(fields: [imageId], references: [id], onDelete: Restrict)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status, sortOrder])
+}
+
+model PreviewGrant {
+  id         String       @id @default(cuid())
+  tokenHash  String       @unique
+  adminId    String
+  scope      PreviewScope
+  contentId  String?
+  expiresAt  DateTime
+  lastUsedAt DateTime?
+  createdAt  DateTime     @default(now())
+  admin      AdminUser    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+}

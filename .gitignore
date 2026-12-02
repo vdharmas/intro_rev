@@ -1,0 +1,16 @@
+node_modules
+.next
+dist
+coverage
+playwright-report
+test-results
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+server-output.log
+server-error.log
+cms/.next
+app/.next
+api/dist

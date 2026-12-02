@@ -1,0 +1,27 @@
+type AdminUser {
+  id: ID!
+  email: String!
+  lastLoginAt: DateTime
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type AuthPayload {
+  token: String!
+  expiresAt: DateTime!
+  user: AdminUser!
+}
+
+input LoginAdminInput {
+  email: String!
+  password: String!
+}
+
+type Query {
+  me: AdminUser
+}
+
+type Mutation {
+  loginAdmin(input: LoginAdminInput!): AuthPayload!
+  logoutAdmin: Boolean!
+}

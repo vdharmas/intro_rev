@@ -1,0 +1,37 @@
+type Hobby {
+  id: ID!
+  slug: String!
+  title: String!
+  description: String!
+  image: ImageAsset!
+  status: PublishStatus!
+  publishedAt: DateTime
+  sortOrder: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+input CreateHobbyInput {
+  slug: String!
+  title: String!
+  description: String!
+  imageId: ID!
+}
+
+input UpdateHobbyInput {
+  id: ID!
+  expectedUpdatedAt: DateTime!
+  slug: String!
+  title: String!
+  description: String!
+  imageId: ID!
+}
+
+type Mutation {
+  createHobby(input: CreateHobbyInput!): Hobby!
+  updateHobby(input: UpdateHobbyInput!): Hobby!
+  deleteHobby(id: ID!): Boolean!
+  publishHobby(id: ID!): Hobby!
+  unpublishHobby(id: ID!): Hobby!
+  reorderHobbies(hobbyIds: [ID!]!): [Hobby!]!
+}

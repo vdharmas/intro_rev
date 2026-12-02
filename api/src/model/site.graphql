@@ -1,0 +1,26 @@
+type SiteSettings {
+  defaultTitle: String!
+  titleTemplate: String!
+  description: String!
+  siteName: String!
+  openGraphTitle: String!
+  openGraphDescription: String!
+  twitterTitle: String!
+  twitterDescription: String!
+  updatedAt: DateTime!
+}
+
+input UpdateSiteSettingsInput {
+  defaultTitle: String!
+  titleTemplate: String!
+  description: String!
+  siteName: String!
+  openGraphTitle: String!
+  openGraphDescription: String!
+  twitterTitle: String!
+  twitterDescription: String!
+}
+
+type Mutation {
+  updateSiteSettings(input: UpdateSiteSettingsInput!): SiteSettings!
+}
